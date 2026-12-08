@@ -157,6 +157,8 @@ doc = f"""<!DOCTYPE html>
   @page {{ size: A4 portrait; margin: 14mm; }}
   body {{ font: 13px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111;
     margin: 0 auto; padding: 40px 20px 60px; max-width: 920px; }}
+  .hero {{ display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover;
+    object-position: 50% 35%; margin: 0 0 28px; }}
   h1 {{ font-size: 20px; font-weight: 600; margin: 0; }}
   .sub {{ color: #666; margin: 2px 0 0; }}
   h2 {{ font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
@@ -180,6 +182,7 @@ doc = f"""<!DOCTYPE html>
 </style>
 </head>
 <body>
+  <img class="hero" src="photos/helm.jpg" alt="Ezequiel Garcia at the helm" width="1840" height="1035">
   <h1>Sailing Logbook</h1>
   <p class="sub">Ezequiel Garcia &middot; {totals}</p>
 
