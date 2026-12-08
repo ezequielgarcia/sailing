@@ -99,7 +99,7 @@ for r in yacht:
     date, vessel, size, route, dist, night, tidal, role, _ = r
     size = size.replace(" (Monohull)", "")
     if standalone(r):
-        lines.append((sort_key(date), date, vessel, size, route, days_of([r]),
+        lines.append((sort_key(date), date[-7:], vessel, size, route, days_of([r]),
                       num(dist) if dist else "", "" if fnum(night) == 0 else num(night), tidal, role))
     else:
         groups.setdefault(date[-4:], []).append(r)
