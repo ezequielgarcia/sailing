@@ -159,6 +159,8 @@ doc = f"""<!DOCTYPE html>
     margin: 0 auto; padding: 40px 20px 60px; max-width: 920px; }}
   .hero {{ display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover;
     object-position: 50% 35%; margin: 0 0 28px; }}
+  .strip {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 40px 0 0; }}
+  .strip img {{ display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }}
   h1 {{ font-size: 20px; font-weight: 600; margin: 0; }}
   .sub {{ color: #666; margin: 2px 0 0; }}
   h2 {{ font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
@@ -178,6 +180,7 @@ doc = f"""<!DOCTYPE html>
     h1 {{ font-size: 15px; }} h2, th {{ font-size: 7.5px; }} .note {{ font-size: 8px; }}
     td, th {{ padding: 3px 8px 3px 0; }}
     tr {{ page-break-inside: avoid; }}
+    .strip {{ display: none; }}
   }}
 </style>
 </head>
@@ -210,6 +213,12 @@ doc = f"""<!DOCTYPE html>
   </div>
   <p class="note">{esc(dinghy_text)}</p>
   <p class="note">{esc(notes_text)}</p>
+
+  <div class="strip">
+    <img src="photos/river.jpg" alt="Keelboat racing on the Parana River" loading="lazy">
+    <img src="photos/dock.jpg" alt="Rigged dinghy at the dock" style="object-position: 50% 100%" loading="lazy">
+    <img src="photos/chart.jpg" alt="At the chart table" style="object-position: 50% 35%" loading="lazy">
+  </div>
 </body>
 </html>"""
 
