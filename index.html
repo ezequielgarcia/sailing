@@ -5,700 +5,559 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailing Logbook - Ezequiel Garcia</title>
 <style>
-  @page { size: A4 landscape; margin: 14mm 12mm; }
-  * { box-sizing: border-box; }
-  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #1a2733; font-size: 14px;
-    margin: 0 auto; padding: 28px 20px 48px; max-width: 1280px; }
-  header.title { border-bottom: 3px solid #0b3d62; padding-bottom: 10px; margin-bottom: 18px; }
-  header.title h1 { margin: 0; font-size: 1.9em; color: #0b3d62; letter-spacing: .5px; }
-  header.title .sub { color: #4a6275; font-size: 1.05em; margin-top: 4px; }
-  h2 { font-size: 1.25em; color: #0b3d62; border-bottom: 2px solid #0b3d62;
-    padding-bottom: 4px; margin: 28px 0 10px; }
-  .stats { display: flex; flex-wrap: wrap; gap: 10px; }
-  .stat { flex: 1 1 130px; border: 1px solid #d4dde4; border-top: 3px solid #0b3d62;
-    background: #f3f7fa; padding: 10px 12px; }
-  .stat .val { font-size: 1.8em; font-weight: 700; color: #0b3d62; }
-  .stat .lbl { font-size: .8em; text-transform: uppercase; letter-spacing: .4px; color: #4a6275; }
+  @page { size: A4 portrait; margin: 14mm; }
+  body { font: 13px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111;
+    margin: 0 auto; padding: 40px 20px 60px; max-width: 920px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0; }
+  .sub { color: #666; margin: 2px 0 0; }
+  h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+    color: #666; margin: 34px 0 6px; }
   .scroll { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; }
-  thead th {
-    background: #0b3d62; color: #fff; font-size: .85em; text-transform: uppercase;
-    letter-spacing: .4px; padding: 7px 6px; text-align: left; border: 1px solid #0b3d62;
-  }
-  tbody td { padding: 5px 6px; border: 1px solid #d4dde4; vertical-align: top; line-height: 1.35; }
-  tbody tr:nth-child(even) { background: #f3f7fa; }
-  td.num { text-align: right; color: #7a8c99; }
-  td.c { text-align: center; }
-  td.date { white-space: nowrap; }
-  td.vessel { font-weight: 600; }
-  td.role { font-weight: 600; color: #0b3d62; }
-  td.remarks { color: #3a4d5c; min-width: 220px; }
-  .notes { margin-top: 10px; color: #3a4d5c; }
-  .notes b { color: #0b3d62; }
-  section { page-break-inside: avoid; }
-
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th { font-size: 11px; font-weight: 600; text-align: left; color: #666;
+    padding: 5px 10px 5px 0; border-bottom: 1px solid #111; white-space: nowrap; }
+  td { padding: 5px 10px 5px 0; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
+  tfoot td { border-bottom: 0; border-top: 1px solid #111; font-weight: 600; }
+  .n { text-align: right; }
+  .nw { white-space: nowrap; }
+  .dim { color: #666; }
+  .note { color: #666; font-size: 12px; margin: 10px 0 0; }
   @media print {
-    body { font-size: 8.4px; padding: 0; max-width: none; }
-    .scroll { overflow: visible; }
-    td.remarks { min-width: 0; }
-    h2 { margin-top: 16px; }
+    body { font-size: 8.5px; padding: 0; max-width: none; }
+    h1 { font-size: 15px; } h2, th { font-size: 7.5px; } .note { font-size: 8px; }
+    td, th { padding: 3px 8px 3px 0; }
+    tr { page-break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-  <header class="title">
-    <h1>Sailing Logbook &middot; Ezequiel Garcia</h1>
-    <div class="sub">Sailing experience record &middot; 50 log entries &middot; 2 courses</div>
-  </header>
+  <h1>Sailing Logbook</h1>
+  <p class="sub">Ezequiel Garcia &middot; 703 NM &middot; 80 NM tidal &middot; 13 night hours &middot; 46 days afloat</p>
 
-  <section class="summary">
-    <div class="stats">
-      <div class="stat"><div class="val">703</div><div class="lbl">Total miles (NM)</div></div>
-      <div class="stat"><div class="val">80</div><div class="lbl">Tidal miles</div></div>
-      <div class="stat"><div class="val">13</div><div class="lbl">Night hours</div></div>
-      <div class="stat"><div class="val">46</div><div class="lbl">Days afloat</div></div>
-      <div class="stat"><div class="val">50</div><div class="lbl">Log entries</div></div>
-    </div>
-    <p class="notes"><b>Notes:</b> Tidal experience in the Solent and English Channel (UK). All other sailing in non-tidal waters (Parana River AR, Mediterranean ES, Lake Garda IT). Roles mostly Crew, with Skipper/Sole Skipper experience on Lake Garda. Distances on inland river outings are conservative estimates.</p>
-  </section>
+  <h2>Courses and certificates</h2>
+  <table>
+    <tbody>
+      <tr><td class="nw">11/2026</td><td>RYA Day Skipper Practical (Sail)</td><td class="dim">Royal Yachting Association (RYA)</td></tr>
+      <tr><td class="nw">12/2026</td><td>Formación Sanitaria Específica Inicial (STCW)</td><td class="dim">Dirección General de la Marina Mercante (Spain)</td></tr>
+    </tbody>
+  </table>
 
-  <section class="courses">
-    <h2>Courses and certificates</h2>
-    <div class="scroll">
-    <table>
-      <thead>
-        <tr><th>Date</th><th>Course / Certificate</th><th>Awarding body</th><th>Remarks</th></tr>
-      </thead>
-      <tbody>
-      <tr>
-        <td class="date">11/2026</td>
-        <td class="vessel">RYA Day Skipper Practical (Sail)</td>
-        <td>Royal Yachting Association (RYA)</td>
-        <td class="remarks">Practical course completed. Certificate awarded.</td>
-      </tr>
-      <tr>
-        <td class="date">12/2026</td>
-        <td class="vessel">Formación Sanitaria Específica Inicial (STCW)</td>
-        <td>Dirección General de la Marina Mercante (Spain)</td>
-        <td class="remarks">Initial specific medical training under the STCW Convention.</td>
-      </tr>
-      </tbody>
-    </table>
-    </div>
-  </section>
-
-  <h2>Log entries</h2>
+  <h2>Personal log</h2>
   <div class="scroll">
   <table>
     <thead>
       <tr>
-        <th>#</th><th>Date</th><th>Vessel</th><th>Size / Type</th><th>Voyage / Route</th>
-        <th>Dist (NM)</th><th>Night hrs</th><th>Tidal</th><th>Role</th><th>Remarks</th>
+        <th>Date</th><th>Vessel</th><th>LOA / Type</th><th>Passage</th>
+        <th class="n">Miles</th><th class="n">Night hrs</th><th>Tidal</th><th>Capacity</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td class="num">1</td>
-        <td class="date">30/04/2022</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">7.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member (owner). First sail aboard. Inland river day sail; helming and sail-trim familiarisation. Estimated distance.</td>
+        <td class="nw">30/04/2022</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">7</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">2</td>
-        <td class="date">22/05/2022</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">6.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member (owner). Gunter/square-rigged dinghy. Rigging, tacking and gybing practice. Estimated distance.</td>
+        <td class="nw">22/05/2022</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">6</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">3</td>
-        <td class="date">28/05/2022</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina (Club regatta)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Club fleet regatta - 3rd place Category B. Crew tasks and sail trim under racing. Estimated distance.</td>
+        <td class="nw">28/05/2022</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina (Club regatta)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">4</td>
-        <td class="date">25/06/2022</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Villa Constitucion to San Nicolas, Parana River, Argentina (Regatta passage)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Downriver regatta passage. Crew duties and trimming. Estimated distance.</td>
+        <td class="nw">25/06/2022</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Villa Constitucion to San Nicolas, Parana River, Argentina (Regatta passage)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">5</td>
-        <td class="date">17/07/2022</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">6.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Vang failure handled underway; recovery and continued sailing. Estimated distance.</td>
+        <td class="nw">17/07/2022</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">6</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">6</td>
-        <td class="date">25/09/2022</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">6.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Dinghy day sail; boat handling drills. Estimated distance.</td>
+        <td class="nw">25/09/2022</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">6</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">7</td>
-        <td class="date">21/10/2022</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Sportsboat day sail; sail trim and helming. Estimated distance.</td>
+        <td class="nw">21/10/2022</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">8</td>
-        <td class="date">19/11/2022</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail with additional crew. Estimated distance.</td>
+        <td class="nw">19/11/2022</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">9</td>
-        <td class="date">17/12/2022</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">5.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Short dinghy outing from the caleta; low confidence whether full sail was made (possible rigging/shore session only). Estimated distance.</td>
+        <td class="nw">17/12/2022</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">5</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">10</td>
-        <td class="date">02/01/2023</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail with crew. Estimated distance.</td>
+        <td class="nw">02/01/2023</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">11</td>
-        <td class="date">13/01/2023</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">7.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Asymmetric spinnaker handling on the dinghy. Estimated distance.</td>
+        <td class="nw">13/01/2023</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">7</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">12</td>
-        <td class="date">19/02/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">10.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Spinnaker work with crew. Estimated distance.</td>
+        <td class="nw">19/02/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">10</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">13</td>
-        <td class="date">25/03/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail, helming/trim. Estimated distance.</td>
+        <td class="nw">25/03/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">14</td>
-        <td class="date">08/04/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail with crew. Medium confidence on date. Estimated distance.</td>
+        <td class="nw">08/04/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">15</td>
-        <td class="date">16/04/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Vuelta al Martin Chico, Parana River, Argentina (Regatta)</td>
-        <td class="c">14.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Round-the-island regatta with crew. Estimated distance.</td>
+        <td class="nw">16/04/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Vuelta al Martin Chico, Parana River, Argentina (Regatta)</td>
+        <td class="n">14</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">16</td>
-        <td class="date">14/05/2023</td>
-        <td class="vessel">Alvorada</td>
-        <td class="size">12ft / Sailing Dinghy (Monohull)</td>
-        <td class="route">Parana River, Rosario area, Argentina</td>
-        <td class="c">8.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Instructional day sail at the club; sail trim coaching. Estimated distance.</td>
+        <td class="nw">14/05/2023</td>
+        <td>Alvorada</td>
+        <td class="dim">12ft / Sailing Dinghy</td>
+        <td>Parana River, Rosario area, Argentina</td>
+        <td class="n">8</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">17</td>
-        <td class="date">20/05/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail; good breeze. Estimated distance.</td>
+        <td class="nw">20/05/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">18</td>
-        <td class="date">17/06/2023</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">6.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Dinghy day sail. Estimated distance.</td>
+        <td class="nw">17/06/2023</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">6</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">19</td>
-        <td class="date">01/07/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">10.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Sailed despite postponed regatta; with crew. Estimated distance.</td>
+        <td class="nw">01/07/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">10</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">20</td>
-        <td class="date">27/08/2023</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">6.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Dinghy outing. Estimated distance.</td>
+        <td class="nw">27/08/2023</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">6</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">21</td>
-        <td class="date">16/09/2023</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">J80 Regatta training. Asymmetric spinnaker handling, tacking, and jibing drills.</td>
+        <td class="nw">16/09/2023</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">22</td>
-        <td class="date">17/09/2023</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Sail trimming and boat handling drills. Upwind/downwind transitions.</td>
+        <td class="nw">17/09/2023</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">23</td>
-        <td class="date">17/09/2023</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Man overboard (MOB) recovery drills, mooring practice, and advanced sail trim.</td>
+        <td class="nw">17/09/2023</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">24</td>
-        <td class="date">18/09/2023</td>
-        <td class="vessel">Sun Odyssey 36</td>
-        <td class="size">36ft / Cruising Yacht (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">15.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Introduction to cruising yacht handling. Sail trimming, reefing mainsail drills, and helming.</td>
+        <td class="nw">18/09/2023</td>
+        <td>Sun Odyssey 36</td>
+        <td class="dim">36ft / Cruising Yacht</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">15</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">25</td>
-        <td class="date">18/09/2023</td>
-        <td class="vessel">Sun Odyssey 36</td>
-        <td class="size">36ft / Cruising Yacht (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">15.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Advanced cruising trim, heave-to maneuvers, and berthing/unberthing practice under engine.</td>
+        <td class="nw">18/09/2023</td>
+        <td>Sun Odyssey 36</td>
+        <td class="dim">36ft / Cruising Yacht</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">15</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">26</td>
-        <td class="date">22/09/2023</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Boat handling under sail. Tacking, jibing, and fine-tuning sail trim.</td>
+        <td class="nw">22/09/2023</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">27</td>
-        <td class="date">22/09/2023</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">15.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Gennaker (asymmetric spinnaker) training. Hoisting, dropping, trimming, and gybing under downwind sails.</td>
+        <td class="nw">22/09/2023</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">15</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">28</td>
-        <td class="date">27/09/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Picked up by skipper; evening day sail. Estimated distance.</td>
+        <td class="nw">27/09/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">29</td>
-        <td class="date">06/10/2023</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Rosario to Villa Constitucion, Parana River, Argentina (Regatta, day 1 of 2)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Two-day fleet regatta with crew; 2nd Series B. Day 1 passage/race. Estimated distance.</td>
+        <td class="nw">06/10/2023</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Rosario to Villa Constitucion, Parana River, Argentina (Regatta, day 1 of 2)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">30</td>
-        <td class="date">07/10/2023</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Villa Constitucion area, Parana River, Argentina (Regatta, day 2 of 2)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Two-day fleet regatta with crew; 2nd Series B. Day 2 race/return. Estimated distance.</td>
+        <td class="nw">07/10/2023</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Villa Constitucion area, Parana River, Argentina (Regatta, day 2 of 2)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">31</td>
-        <td class="date">25/11/2023</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Light-wind day sail with crew. Estimated distance.</td>
+        <td class="nw">25/11/2023</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">32</td>
-        <td class="date">11/01/2024</td>
-        <td class="vessel">Beneteau First 36.7</td>
-        <td class="size">36ft / Cruiser-Racer (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">15.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Cruiser-racer training. Helming, main and jib trim, and crew coordination on a 36-foot yacht.</td>
+        <td class="nw">11/01/2024</td>
+        <td>Beneteau First 36.7</td>
+        <td class="dim">36ft / Cruiser-Racer</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">15</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">33</td>
-        <td class="date">12/01/2024</td>
-        <td class="vessel">Beneteau First 36.7</td>
-        <td class="size">36ft / Cruiser-Racer (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">18.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Spinnaker/Gennaker training on a cruising yacht. Hoisting, trimming, and gybing mechanics.</td>
+        <td class="nw">12/01/2024</td>
+        <td>Beneteau First 36.7</td>
+        <td class="dim">36ft / Cruiser-Racer</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">18</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">34</td>
-        <td class="date">13/01/2024</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Pre-race training. Maneuvers, starting line tactics, and windward-leeward course drills.</td>
+        <td class="nw">13/01/2024</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">35</td>
-        <td class="date">13/01/2024</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">15.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Official racing in the BYC Trophy. One-design fleet racing, high-intensity sail trim, and tactical maneuvers.</td>
+        <td class="nw">13/01/2024</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">15</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">36</td>
-        <td class="date">15/01/2024</td>
-        <td class="vessel">J80</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Post-regata debrief and handling practice. Sail trim optimization.</td>
+        <td class="nw">15/01/2024</td>
+        <td>J80</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">37</td>
-        <td class="date">04/02/2024</td>
-        <td class="vessel">Veintidue</td>
-        <td class="size">22ft / Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail with crew. Estimated distance.</td>
+        <td class="nw">04/02/2024</td>
+        <td>Veintidue</td>
+        <td class="dim">22ft / Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">38</td>
-        <td class="date">17/05/2024</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">8.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail. Medium confidence (no post-sail recap). Estimated distance.</td>
+        <td class="nw">17/05/2024</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">8</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">39</td>
-        <td class="date">22/08/2024</td>
-        <td class="vessel">Enkidu</td>
-        <td class="size">12ft / International Class Dinghy (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">6.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Dinghy outing. Estimated distance.</td>
+        <td class="nw">22/08/2024</td>
+        <td>Enkidu</td>
+        <td class="dim">12ft / International Class Dinghy</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">6</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">40</td>
-        <td class="date">04/10/2025</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina (caleta)</td>
-        <td class="c">9.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail with crew. Estimated distance.</td>
+        <td class="nw">04/10/2025</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina (caleta)</td>
+        <td class="n">9</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">41</td>
-        <td class="date">19/10/2025</td>
-        <td class="vessel">24ft Racing Sailboat (Local Club)</td>
-        <td class="size">24ft / Keelboat (Monohull)</td>
-        <td class="route">Rosario (Parana River, Argentina)</td>
-        <td class="c">12.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Local river regatta in Rosario. Tactical racing under river current conditions, sail trimming, and fleet maneuvers.</td>
+        <td class="nw">19/10/2025</td>
+        <td>24ft Racing Sailboat (Local Club)</td>
+        <td class="dim">24ft / Keelboat</td>
+        <td>Rosario (Parana River, Argentina)</td>
+        <td class="n">12</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">42</td>
-        <td class="date">25/10/2025</td>
-        <td class="vessel">26ft Racing Sailboat (Local Club)</td>
-        <td class="size">26ft / Keelboat (Monohull)</td>
-        <td class="route">Rosario (Parana River, Argentina)</td>
-        <td class="c">15.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Local river regatta in Rosario. High-intensity tactical racing, current management (Parana River stream), and spinnaker/jib handling.</td>
+        <td class="nw">25/10/2025</td>
+        <td>26ft Racing Sailboat (Local Club)</td>
+        <td class="dim">26ft / Keelboat</td>
+        <td>Rosario (Parana River, Argentina)</td>
+        <td class="n">15</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">43</td>
-        <td class="date">20/11/2025</td>
-        <td class="vessel">Cruising Yacht (Escola Port)</td>
-        <td class="size">36-40ft / Cruising Yacht (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.5</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Club navigation cruise outing. Winter passage practice, coastal pilotage, and sail trim exercises.</td>
+        <td class="nw">20/11/2025</td>
+        <td>Cruising Yacht (Escola Port)</td>
+        <td class="dim">36-40ft / Cruising Yacht</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12.5</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">44</td>
-        <td class="date">22/11/2025</td>
-        <td class="vessel">Cruising Yacht (Escola Port)</td>
-        <td class="size">36-40ft / Cruising Yacht (Monohull)</td>
-        <td class="route">Barcelona Coast (Balearic Sea)</td>
-        <td class="c">12.5</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Club navigation cruise outing. Focus on winter coastal passage making, helming, and sail trim adjustments.</td>
+        <td class="nw">22/11/2025</td>
+        <td>Cruising Yacht (Escola Port)</td>
+        <td class="dim">36-40ft / Cruising Yacht</td>
+        <td>Barcelona Coast (Balearic Sea)</td>
+        <td class="n">12.5</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">45</td>
-        <td class="date">16/12/2025</td>
-        <td class="vessel">Training Yacht (PER Ampliado)</td>
-        <td class="size">40-45ft / Cruising Yacht (Monohull)</td>
-        <td class="route">Balearic Sea / Continuous 24-Hour Offshore Passage</td>
-        <td class="c">132.0</td>
-        <td class="c">9</td>
-        <td class="c">No</td>
-        <td class="role">Crew / Watchkeeper</td>
-        <td class="remarks">Official 24-hour continuous offshore passage for the Spanish PER Expansion (non-tidal Mediterranean). Conducted night watches, offshore navigation, passage planning, and watchkeeping routines.</td>
+        <td class="nw">16/12/2025</td>
+        <td>Training Yacht (PER Ampliado)</td>
+        <td class="dim">40-45ft / Cruising Yacht</td>
+        <td>Balearic Sea / Continuous 24-Hour Offshore Passage</td>
+        <td class="n">132</td>
+        <td class="n">9</td>
+        <td>No</td>
+        <td>Crew / Watchkeeper</td>
       </tr>
       <tr>
-        <td class="num">46</td>
-        <td class="date">25/04/2026</td>
-        <td class="vessel">R630</td>
-        <td class="size">21ft / Sportsboat Keelboat (Monohull)</td>
-        <td class="route">Parana River, San Nicolas, Argentina</td>
-        <td class="c">7.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Skipper: family member. Day sail; arrived as crew was packing up. Estimated distance.</td>
+        <td class="nw">25/04/2026</td>
+        <td>R630</td>
+        <td class="dim">21ft / Sportsboat Keelboat</td>
+        <td>Parana River, San Nicolas, Argentina</td>
+        <td class="n">7</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew</td>
       </tr>
       <tr>
-        <td class="num">47</td>
-        <td class="date">23/05/2026</td>
-        <td class="vessel">Viko</td>
-        <td class="size">21ft / Pocket Cruiser (Monohull)</td>
-        <td class="route">Riva del Garda (Lake Garda, Italy)</td>
-        <td class="c">8.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Crew / Student</td>
-        <td class="remarks">Instructional session on Lake Garda. Focus on local wind patterns (Ora/Peler), mountain pilotage, and boat handling.</td>
+        <td class="nw">23/05/2026</td>
+        <td>Viko</td>
+        <td class="dim">21ft / Pocket Cruiser</td>
+        <td>Riva del Garda (Lake Garda, Italy)</td>
+        <td class="n">8</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Crew / Student</td>
       </tr>
       <tr>
-        <td class="num">48</td>
-        <td class="date">24/05/2026</td>
-        <td class="vessel">Nibbio</td>
-        <td class="size">21ft / Daysailer (Monohull)</td>
-        <td class="route">Riva del Garda (Lake Garda, Italy)</td>
-        <td class="c">8.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Skipper</td>
-        <td class="remarks">Acting Skipper for a coastal lake cruise. Managed crew, sail trim, and navigation under local thermal winds.</td>
+        <td class="nw">24/05/2026</td>
+        <td>Nibbio</td>
+        <td class="dim">21ft / Daysailer</td>
+        <td>Riva del Garda (Lake Garda, Italy)</td>
+        <td class="n">8</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Skipper</td>
       </tr>
       <tr>
-        <td class="num">49</td>
-        <td class="date">25/05/2026</td>
-        <td class="vessel">Nibbio</td>
-        <td class="size">21ft / Daysailer (Monohull)</td>
-        <td class="route">Riva del Garda (Lake Garda, Italy)</td>
-        <td class="c">8.0</td>
-        <td class="c">0</td>
-        <td class="c">No</td>
-        <td class="role">Sole Skipper (Solo Sailing)</td>
-        <td class="remarks">Solo sailing passage on Lake Garda. Handled all rigging, helming, docking, and sail trimming single-handed.</td>
+        <td class="nw">25/05/2026</td>
+        <td>Nibbio</td>
+        <td class="dim">21ft / Daysailer</td>
+        <td>Riva del Garda (Lake Garda, Italy)</td>
+        <td class="n">8</td>
+        <td class="n"></td>
+        <td>No</td>
+        <td>Sole Skipper (Solo Sailing)</td>
       </tr>
       <tr>
-        <td class="num">50</td>
-        <td class="date">11/2026</td>
-        <td class="vessel">Oceanis 38.1</td>
-        <td class="size">38ft / Cruising Yacht (Monohull)</td>
-        <td class="route">Round the Isle of Wight (Solent and English Channel, UK)</td>
-        <td class="c">80.0</td>
-        <td class="c">4</td>
-        <td class="c">Yes</td>
-        <td class="role">Crew</td>
-        <td class="remarks">Circumnavigation of the Isle of Wight in tidal waters, including night sailing.</td>
+        <td class="nw">11/2026</td>
+        <td>Oceanis 38.1</td>
+        <td class="dim">38ft / Cruising Yacht</td>
+        <td>Round the Isle of Wight (Solent and English Channel, UK)</td>
+        <td class="n">80</td>
+        <td class="n">4</td>
+        <td>Yes</td>
+        <td>Crew</td>
       </tr>
     </tbody>
+    <tfoot>
+      <tr><td colspan="4">Total</td><td class="n">703</td><td class="n">13</td><td colspan="2"></td></tr>
+    </tfoot>
   </table>
   </div>
+  <p class="note">Tidal experience in the Solent and English Channel (UK). All other sailing in non-tidal waters (Parana River AR, Mediterranean ES, Lake Garda IT). Roles mostly Crew, with Skipper/Sole Skipper experience on Lake Garda. Distances on inland river outings are conservative estimates.</p>
 </body>
 </html>

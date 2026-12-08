@@ -33,22 +33,13 @@ def esc(s):
     return html.escape(s or "")
 
 
-entry_html = []
-for i, r in enumerate(entries, 1):
-    date, vessel, size, route, dist, night, tidal, role, remarks = (r + [""] * 9)[:9]
-    entry_html.append(f"""
-      <tr>
-        <td class="num">{i}</td>
-        <td class="date">{esc(date)}</td>
-        <td class="vessel">{esc(vessel)}</td>
-        <td class="size">{esc(size)}</td>
-        <td class="route">{esc(route)}</td>
-        <td class="c">{esc(dist)}</td>
-        <td class="c">{esc(night)}</td>
-        <td class="c">{esc(tidal)}</td>
-        <td class="role">{esc(role)}</td>
-        <td class="remarks">{esc(remarks)}</td>
-      </tr>""")
+def num(x):
+    try:
+        v = float(x)
+    except ValueError:
+        return esc(x)
+    return str(int(v)) if v == int(v) else str(v)
+
 
 sum_lookup = {}
 notes_text = ""
@@ -59,23 +50,33 @@ for r in summary:
     elif len(r) > 1:
         sum_lookup[key] = r[1].strip()
 
-wanted = ["Total miles (NM)", "Tidal miles", "Night hours", "Days afloat", "Log entries"]
-stat_html = "".join(
+# RYA personal log layout: date, vessel, type and LOA, passage, distance,
+# night hours, tidal, capacity. Remarks stay in the CSV only.
+entry_html = []
+for r in entries:
+    date, vessel, size, route, dist, night, tidal, role, _remarks = (r + [""] * 9)[:9]
+    night = "" if num(night) == "0" else num(night)
+    entry_html.append(f"""
+      <tr>
+        <td class="nw">{esc(date)}</td>
+        <td>{esc(vessel)}</td>
+        <td class="dim">{esc(size.replace(" (Monohull)", ""))}</td>
+        <td>{esc(route)}</td>
+        <td class="n">{num(dist)}</td>
+        <td class="n">{night}</td>
+        <td>{esc(tidal)}</td>
+        <td>{esc(role)}</td>
+      </tr>""")
+
+course_html = "".join(
     f"""
-      <div class="stat"><div class="val">{esc(sum_lookup.get(m.lower(), ""))}</div><div class="lbl">{esc(m)}</div></div>"""
-    for m in wanted
+      <tr><td class="nw">{esc(d)}</td><td>{esc(n)}</td><td class="dim">{esc(b)}</td></tr>"""
+    for d, n, b, _ in ((r + [""] * 4)[:4] for r in courses)
 )
 
-course_html = []
-for r in courses:
-    date, name, body, remarks = (r + [""] * 4)[:4]
-    course_html.append(f"""
-      <tr>
-        <td class="date">{esc(date)}</td>
-        <td class="vessel">{esc(name)}</td>
-        <td>{esc(body)}</td>
-        <td class="remarks">{esc(remarks)}</td>
-      </tr>""")
+g = lambda k: esc(sum_lookup.get(k, ""))
+totals = (f'{g("total miles (nm)")} NM &middot; {g("tidal miles")} NM tidal &middot; '
+          f'{g("night hours")} night hours &middot; {g("days afloat")} days afloat')
 
 doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -84,84 +85,58 @@ doc = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailing Logbook - Ezequiel Garcia</title>
 <style>
-  @page {{ size: A4 landscape; margin: 14mm 12mm; }}
-  * {{ box-sizing: border-box; }}
-  body {{ font-family: "Helvetica Neue", Arial, sans-serif; color: #1a2733; font-size: 14px;
-    margin: 0 auto; padding: 28px 20px 48px; max-width: 1280px; }}
-  header.title {{ border-bottom: 3px solid #0b3d62; padding-bottom: 10px; margin-bottom: 18px; }}
-  header.title h1 {{ margin: 0; font-size: 1.9em; color: #0b3d62; letter-spacing: .5px; }}
-  header.title .sub {{ color: #4a6275; font-size: 1.05em; margin-top: 4px; }}
-  h2 {{ font-size: 1.25em; color: #0b3d62; border-bottom: 2px solid #0b3d62;
-    padding-bottom: 4px; margin: 28px 0 10px; }}
-  .stats {{ display: flex; flex-wrap: wrap; gap: 10px; }}
-  .stat {{ flex: 1 1 130px; border: 1px solid #d4dde4; border-top: 3px solid #0b3d62;
-    background: #f3f7fa; padding: 10px 12px; }}
-  .stat .val {{ font-size: 1.8em; font-weight: 700; color: #0b3d62; }}
-  .stat .lbl {{ font-size: .8em; text-transform: uppercase; letter-spacing: .4px; color: #4a6275; }}
+  @page {{ size: A4 portrait; margin: 14mm; }}
+  body {{ font: 13px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111;
+    margin: 0 auto; padding: 40px 20px 60px; max-width: 920px; }}
+  h1 {{ font-size: 20px; font-weight: 600; margin: 0; }}
+  .sub {{ color: #666; margin: 2px 0 0; }}
+  h2 {{ font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+    color: #666; margin: 34px 0 6px; }}
   .scroll {{ overflow-x: auto; }}
-  table {{ border-collapse: collapse; width: 100%; }}
-  thead th {{
-    background: #0b3d62; color: #fff; font-size: .85em; text-transform: uppercase;
-    letter-spacing: .4px; padding: 7px 6px; text-align: left; border: 1px solid #0b3d62;
-  }}
-  tbody td {{ padding: 5px 6px; border: 1px solid #d4dde4; vertical-align: top; line-height: 1.35; }}
-  tbody tr:nth-child(even) {{ background: #f3f7fa; }}
-  td.num {{ text-align: right; color: #7a8c99; }}
-  td.c {{ text-align: center; }}
-  td.date {{ white-space: nowrap; }}
-  td.vessel {{ font-weight: 600; }}
-  td.role {{ font-weight: 600; color: #0b3d62; }}
-  td.remarks {{ color: #3a4d5c; min-width: 220px; }}
-  .notes {{ margin-top: 10px; color: #3a4d5c; }}
-  .notes b {{ color: #0b3d62; }}
-  section {{ page-break-inside: avoid; }}
-
+  table {{ border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }}
+  th {{ font-size: 11px; font-weight: 600; text-align: left; color: #666;
+    padding: 5px 10px 5px 0; border-bottom: 1px solid #111; white-space: nowrap; }}
+  td {{ padding: 5px 10px 5px 0; border-bottom: 1px solid #e6e6e6; vertical-align: top; }}
+  tfoot td {{ border-bottom: 0; border-top: 1px solid #111; font-weight: 600; }}
+  .n {{ text-align: right; }}
+  .nw {{ white-space: nowrap; }}
+  .dim {{ color: #666; }}
+  .note {{ color: #666; font-size: 12px; margin: 10px 0 0; }}
   @media print {{
-    body {{ font-size: 8.4px; padding: 0; max-width: none; }}
-    .scroll {{ overflow: visible; }}
-    td.remarks {{ min-width: 0; }}
-    h2 {{ margin-top: 16px; }}
+    body {{ font-size: 8.5px; padding: 0; max-width: none; }}
+    h1 {{ font-size: 15px; }} h2, th {{ font-size: 7.5px; }} .note {{ font-size: 8px; }}
+    td, th {{ padding: 3px 8px 3px 0; }}
+    tr {{ page-break-inside: avoid; }}
   }}
 </style>
 </head>
 <body>
-  <header class="title">
-    <h1>Sailing Logbook &middot; Ezequiel Garcia</h1>
-    <div class="sub">Sailing experience record &middot; {len(entries)} log entries &middot; {len(courses)} courses</div>
-  </header>
+  <h1>Sailing Logbook</h1>
+  <p class="sub">Ezequiel Garcia &middot; {totals}</p>
 
-  <section class="summary">
-    <div class="stats">{stat_html}
-    </div>
-    <p class="notes"><b>Notes:</b> {esc(notes_text)}</p>
-  </section>
+  <h2>Courses and certificates</h2>
+  <table>
+    <tbody>{course_html}
+    </tbody>
+  </table>
 
-  <section class="courses">
-    <h2>Courses and certificates</h2>
-    <div class="scroll">
-    <table>
-      <thead>
-        <tr><th>Date</th><th>Course / Certificate</th><th>Awarding body</th><th>Remarks</th></tr>
-      </thead>
-      <tbody>{''.join(course_html)}
-      </tbody>
-    </table>
-    </div>
-  </section>
-
-  <h2>Log entries</h2>
+  <h2>Personal log</h2>
   <div class="scroll">
   <table>
     <thead>
       <tr>
-        <th>#</th><th>Date</th><th>Vessel</th><th>Size / Type</th><th>Voyage / Route</th>
-        <th>Dist (NM)</th><th>Night hrs</th><th>Tidal</th><th>Role</th><th>Remarks</th>
+        <th>Date</th><th>Vessel</th><th>LOA / Type</th><th>Passage</th>
+        <th class="n">Miles</th><th class="n">Night hrs</th><th>Tidal</th><th>Capacity</th>
       </tr>
     </thead>
     <tbody>{''.join(entry_html)}
     </tbody>
+    <tfoot>
+      <tr><td colspan="4">Total</td><td class="n">{g("total miles (nm)")}</td><td class="n">{g("night hours")}</td><td colspan="2"></td></tr>
+    </tfoot>
   </table>
   </div>
+  <p class="note">{esc(notes_text)}</p>
 </body>
 </html>"""
 
